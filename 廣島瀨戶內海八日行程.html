@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>廣島．瀨戶內海｜海陸雙棲行程</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea-deep:#12313d;
+    --sea-mid:#2f6b78;
+    --sea-light:#a9c8c6;
+    --sand:#f2ead9;
+    --sand-deep:#e7dcc2;
+    --lemon:#e2a93a;
+    --torii:#bd4a2c;
+    --ink:#1f2a2e;
+    --paper:#fbf7ee;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Shippori Mincho', serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:78vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:6vh 6vw;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(226,169,58,0.35), transparent 60%),
+      linear-gradient(180deg, #0d2530 0%, var(--sea-deep) 45%, var(--sea-mid) 100%);
+    overflow:hidden;
+  }
+  .hero-waves{position:absolute; left:0; right:0; bottom:-2px; width:100%; opacity:0.5;}
+  .hero-eyebrow{
+    letter-spacing:0.5em;
+    font-size:0.72rem;
+    color:var(--lemon);
+    margin-bottom:1.4rem;
+    font-weight:500;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5.4vw, 4.1rem);
+    color:var(--paper);
+    margin:0 0 1.1rem 0;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-shadow:0 2px 24px rgba(0,0,0,0.25);
+  }
+  .hero h1 span{color:var(--lemon);}
+  .hero p.sub{
+    color:#d7e6e2;
+    font-size:1.05rem;
+    max-width:640px;
+    margin:0 auto 2.2rem auto;
+    font-weight:300;
+  }
+  .hero-tags{display:flex; gap:0.7rem; flex-wrap:wrap; justify-content:center;}
+  .tag{
+    border:1px solid rgba(255,255,255,0.35);
+    color:var(--paper);
+    padding:0.45rem 1.05rem;
+    border-radius:100px;
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    background:rgba(255,255,255,0.06);
+  }
+
+  /* ---------- INTRO STRIP ---------- */
+  .intro{
+    max-width:900px;
+    margin:0 auto;
+    padding:5rem 6vw 2rem 6vw;
+    text-align:center;
+  }
+  .intro h2{
+    font-family:'Shippori Mincho', serif;
+    font-size:1.6rem;
+    margin-bottom:0.8rem;
+    color:var(--sea-deep);
+  }
+  .intro p{color:#4b5a5c; font-size:0.98rem;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-wrap{
+    max-width:1040px;
+    margin:2rem auto 6rem auto;
+    padding:0 6vw;
+    position:relative;
+  }
+  .tideline{
+    position:absolute;
+    left:calc(6vw + 34px);
+    top:0;
+    bottom:0;
+    width:2px;
+    background:repeating-linear-gradient(180deg, var(--sea-mid) 0 6px, transparent 6px 12px);
+  }
+  @media (max-width: 760px){
+    .tideline{left:34px;}
+  }
+
+  .day{
+    position:relative;
+    display:grid;
+    grid-template-columns:70px 1fr;
+    gap:1.6rem;
+    margin-bottom:2.6rem;
+  }
+  .day-marker{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .day-dot{
+    width:70px; height:70px;
+    border-radius:50%;
+    background:var(--sea-deep);
+    color:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Shippori Mincho', serif;
+    box-shadow:0 6px 18px rgba(18,49,61,0.35);
+    z-index:2;
+    border:3px solid var(--sand);
+  }
+  .day-dot .num{font-size:1.5rem; font-weight:600; line-height:1;}
+  .day-dot .wd{font-size:0.62rem; letter-spacing:0.1em; margin-top:2px; color:var(--lemon);}
+
+  .card{
+    background:var(--paper);
+    border-radius:18px;
+    padding:1.7rem 1.9rem;
+    box-shadow:0 10px 30px rgba(18,49,61,0.08);
+    border:1px solid var(--sand-deep);
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:0.6rem;
+    margin-bottom:0.7rem;
+  }
+  .card h3{
+    font-family:'Shippori Mincho', serif;
+    font-size:1.28rem;
+    margin:0;
+    color:var(--sea-deep);
+  }
+  .stay{
+    font-size:0.76rem;
+    color:var(--torii);
+    background:#fbe9e2;
+    border:1px solid #f0cdbe;
+    padding:0.28rem 0.75rem;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .route{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:0.35rem;
+    font-size:0.83rem;
+    color:var(--sea-mid);
+    margin:0.7rem 0 1.1rem 0;
+  }
+  .route .stop{
+    background:var(--sand);
+    border:1px solid var(--sand-deep);
+    color:var(--ink);
+    padding:0.25rem 0.7rem;
+    border-radius:8px;
+    font-weight:500;
+  }
+  .route .via{
+    color:#8a9a94;
+    font-size:0.74rem;
+  }
+  .arrow{color:var(--lemon); font-weight:700;}
+
+  .day-body{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:1.4rem;
+    align-items:stretch;
+  }
+  @media (max-width:700px){
+    .day-body{grid-template-columns:1fr;}
+    .day{grid-template-columns:44px 1fr; gap:1rem;}
+    .day-dot{width:44px;height:44px;}
+    .day-dot .num{font-size:1rem;}
+    .day-dot .wd{display:none;}
+  }
+  .day-text p{margin:0.3rem 0; font-size:0.93rem; color:#334;}
+  .visual{
+    border-radius:14px;
+    overflow:hidden;
+    min-height:150px;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+  }
+  .visual img{width:100%; height:100%; object-fit:cover; display:block; min-height:150px;}
+  .visual .cap{
+    position:relative;
+    z-index:2;
+    color:#fff;
+    font-size:0.72rem;
+    padding:0.5rem 0.7rem;
+    background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+    width:100%;
+  }
+  .visual.illus{
+    background:linear-gradient(155deg, var(--sea-mid), var(--sea-deep));
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:var(--sand);
+    gap:0.4rem;
+  }
+  .visual.illus svg{width:52px;height:52px;}
+  .visual.illus .cap2{font-size:0.74rem; letter-spacing:0.04em; color:var(--lemon);}
+
+  .highlight-badge{
+    display:inline-block;
+    font-size:0.72rem;
+    color:var(--sea-deep);
+    background:#e7f1ee;
+    border:1px solid #cfe3dd;
+    padding:0.15rem 0.6rem;
+    border-radius:100px;
+    margin-right:0.35rem;
+    margin-bottom:0.4rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    background:var(--sea-deep);
+    color:var(--sand);
+    text-align:center;
+    padding:3.4rem 6vw;
+  }
+  .footer h3{font-family:'Shippori Mincho', serif; color:var(--lemon); margin-bottom:0.6rem;}
+  .footer p{font-size:0.85rem; color:#bcd0cc; max-width:560px; margin:0 auto;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eyebrow">HIROSHIMA · SETOUCHI · 8 DAYS 7 NIGHTS</div>
+  <h1>廣島．瀨戶內海<br><span>海陸雙棲</span>行程</h1>
+  <p class="sub">從嚴島神社的海上鳥居，到島波海道的機車跳島，再到尾道水軍快艇飆浪——一趟陸地慢活與海上速度交織的八日旅程。</p>
+  <div class="hero-tags">
+    <span class="tag">2027 年 5 月 · 六去六回</span>
+    <span class="tag">廣島市區 → 福山 → 尾道 → 廣島</span>
+    <span class="tag">高速船・JR・機車・快艇</span>
+  </div>
+  <svg class="hero-waves" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C150,10 300,70 450,40 C600,10 750,70 900,40 C1050,10 1150,60 1200,40 L1200,80 L0,80 Z" fill="#f2ead9"></path>
+  </svg>
+</section>
+
+<div class="intro">
+  <h2 class="serif">給姑姑的慢節奏，給自己的機車與快艇</h2>
+  <p>整趟旅程行李箱只搬三次：廣島市區 3 晚、福山 3 晚（連住不搬）、廣島市區收尾 2 晚。前段海陸交通全部無縫銜接，中段留給機車跳島與水軍快艇的高潮體驗，最後兩天留白給採購與休息。</p>
+</div>
+
+<div class="timeline-wrap">
+  <div class="tideline"></div>
+
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">1</div><div class="wd">SAT</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>啟航！進駐廣島核心</h3>
+        <span class="stay">住：廣島市區</span>
+      </div>
+      <div class="route">
+        <span class="stop">廣島機場</span><span class="arrow">→</span>
+        <span class="via">機場巴士 50 分</span><span class="arrow">→</span>
+        <span class="stop">市區飯店</span><span class="arrow">→</span>
+        <span class="stop">路面電車慢逛</span><span class="arrow">→</span>
+        <span class="stop">廣島燒晚餐</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <p>下飛機後無腦搭巴士直達市區，放好行李後帶姑姑悠閒搭乘復古的廣電路面電車。</p>
+          <p>晚上首選熱騰騰、加滿青蔥的道地廣島燒，幫長輩儲備接下來的體力。</p>
+        </div>
+        <div class="visual illus">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQit4MXNE7ALUonKSwrdUUeZ6dR0IvXImNJaEjOb2lgjA&s=10" alt="廣電路面電車" loading="lazy">
+          <div class="cap2">廣電路面電車</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">2</div><div class="wd">SUN</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>長輩最愛！宮島嚴島神社</h3>
+        <span class="stay">住：廣島市區</span>
+      </div>
+      <div class="route">
+        <span class="stop">廣島港</span><span class="arrow">→</span>
+        <span class="via">高速船直達</span><span class="arrow">→</span>
+        <span class="stop">宮島</span><span class="arrow">→</span>
+        <span class="via">渡輪</span><span class="arrow">→</span>
+        <span class="stop">宮島口</span><span class="arrow">→</span>
+        <span class="via">JR</span><span class="arrow">→</span>
+        <span class="stop">廣島市區</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <span class="highlight-badge">高速船去</span><span class="highlight-badge">JR 回</span><span class="highlight-badge">不走回頭路</span>
+          <p>去程搭高速船直擊宮島，沿途欣賞瀨戶內海海景，省時又舒服。</p>
+          <p>表參道邊走邊吃現烤大牡蠣、炸紅葉饅頭，下午參拜海上大鳥居。</p>
+        </div>
+        <div class="visual">
+          <img src="https://i2.wp.com/banbi.tw/wp-content/uploads/20190412164807_50.jpg" alt="嚴島神社海上大鳥居" loading="lazy">
+          <div class="cap">嚴島神社．海上大鳥居</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">3</div><div class="wd">MON</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>移動海景咖啡廳！etSETOra 觀光列車</h3>
+        <span class="stay">住：福山（連住 3 晚）</span>
+      </div>
+      <div class="route">
+        <span class="stop">廣島站</span><span class="arrow">→</span>
+        <span class="via">etSETOra 觀光列車</span><span class="arrow">→</span>
+        <span class="stop">竹原（寄行李）</span><span class="arrow">→</span>
+        <span class="via">JR</span><span class="arrow">→</span>
+        <span class="stop">尾道轉車</span><span class="arrow">→</span>
+        <span class="stop">福山</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <p>早上搭乘極難預約的奢華觀光列車 etSETOra，坐在復古車廂內喝特調點心、看海岸線迎面而來。</p>
+          <p>中午抵達「安藝的小京都」竹原老街，行李寄放諮詢處，優雅慢步木造古宅。</p>
+        </div>
+        <div class="visual">
+         <img src="https://img.vocus.cc/609ZMgiylmGimrtvzzZggQDf0u-IndeBcPZUHihtq94/w:740/f:webp/plain/https://images.vocus.cc/b8f6c3dd-4c30-4065-b999-edd428c1267b.jpg" alt="etSETOra觀光列車" loading="lazy">
+          <div class="cap2">etSETOra 觀光列車</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">4</div><div class="wd">TUE</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>時光倒流！鞆之浦漁村</h3>
+        <span class="stay">住：福山</span>
+      </div>
+      <div class="route">
+        <span class="stop">福山站</span><span class="arrow">→</span>
+        <span class="via">鞆鐵巴士 30 分</span><span class="arrow">→</span>
+        <span class="stop">鞆之浦</span><span class="arrow">→</span>
+        <span class="via">巴士</span><span class="arrow">→</span>
+        <span class="stop">福山</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <span class="highlight-badge">免搬行李</span><span class="highlight-badge">崖上的波妞取景地</span>
+          <p>睡到自然醒，前往《崖上的波妞》取景地、坂本龍馬歷史舞台——鞆之浦。</p>
+          <p>看江戶時代保留至今的「常夜燈」、漫步復古港町老街、對潮樓賞海景，步調極慢極療癒。</p>
+        </div>
+        <div class="visual">
+          <img src="https://i0.wp.com/journey.tw/wp-content/uploads/20181107182950_50.jpg?resize=1100%2C733&quality=99&ssl=1" alt="鞆之浦港町" loading="lazy">
+          <div class="cap">鞆之浦．常夜燈港町</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">5</div><div class="wd">WED</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>高潮燃燒！島波海道 PCX 125 機車跳島</h3>
+        <span class="stay">住：福山</span>
+      </div>
+      <div class="route">
+        <span class="stop">福山</span><span class="arrow">→</span><span class="via">JR</span><span class="arrow">→</span>
+        <span class="stop">尾道港</span><span class="arrow">→</span><span class="via">渡輪 5 分</span><span class="arrow">→</span>
+        <span class="stop">向島牽車</span><span class="arrow">→</span>
+        <span class="stop">因島</span><span class="arrow">→</span>
+        <span class="stop">生口島</span><span class="arrow">→</span>
+        <span class="stop">折返還車</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <span class="highlight-badge">向島：復古地汽水</span><span class="highlight-badge">因島：八朔大福・除蟲菊田</span><span class="highlight-badge">生口島：檸檬冰淇淋</span>
+          <p>牽預約好的 PCX 125cc 大機車，催油門輕鬆上大橋專用道，一路飆到最遠的生口島拍巨大檸檬。</p>
+          <p>傍晚頂著金黃夕陽一路飆回向島還車，回福山泡大浴缸。</p>
+        </div>
+        <div class="visual">
+          <img src="https://cdn.jeepe.jp/uploads/public_image/image/1388/normal_3c1d7f65-36fe-49bb-845e-fc9c1f2fd010.jpg" alt="島波海道大橋" loading="lazy">
+          <div class="cap">PCX 125 跳島兜風</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">6</div><div class="wd">THU</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>天才神作！尾道山城與「水軍快艇」</h3>
+        <span class="stay">住：廣島市區</span>
+      </div>
+      <div class="route">
+        <span class="stop">福山退房</span><span class="arrow">→</span>
+        <span class="stop">尾道站寄行李</span><span class="arrow">→</span>
+        <span class="stop">千光寺纜車</span><span class="arrow">→</span>
+        <span class="stop">水軍快艇</span><span class="arrow">→</span>
+        <span class="via">JR</span><span class="arrow">→</span>
+        <span class="stop">廣島市區</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <span class="highlight-badge">時速 80km 快艇</span><span class="highlight-badge">穿越因島大橋橋下</span>
+          <p>上午搭纜車上千光寺、走貓之細道下山，中午吃尾道拉麵、逛文青商店街。</p>
+          <p>下午走到車站對面碼頭，搭乘 SUIGUN RIB 越野快艇衝過因島大橋正下方，陸地山城、海上越野一次滿足。</p>
+        </div>
+        <div class="visual">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvEkB5k1rtGcGifie7fVVjCYaxGBHn6reQfP4Y5l1HkxdP5cBwmCUZ4ati&s=10" alt="尾道水道與大橋" loading="lazy">
+          <div class="cap">千光寺俯瞰．尾道水道大橋</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">7</div><div class="wd">FRI</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>一筆勾銷焦慮！廣島市區大採購</h3>
+        <span class="stay">住：廣島市區</span>
+      </div>
+      <div class="route">
+        <span class="stop">本通商店街</span><span class="arrow">→</span>
+        <span class="stop">紙屋町</span><span class="arrow">→</span>
+        <span class="stop">八丁堀百貨</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <p>完全不排遠程景點，專心帶姑姑逛百貨吹冷氣，把紅葉饅頭、瀨戶內檸檬伴手禮、藥妝一次補齊。</p>
+          <p>晚上吃頓奢華的廣島和牛或海鮮大餐慶功。</p>
+        </div>
+        <div class="visual illus">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#f2ead9" stroke-width="2.2"><path d="M14 22h36l-3 28a5 5 0 01-5 5H22a5 5 0 01-5-5L14 22z"/><path d="M22 22a10 10 0 0120 0"/></svg>
+          <div class="cap2">本通・伴手禮補給</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day">
+    <div class="day-marker"><div class="day-dot"><div class="num">8</div><div class="wd">SAT</div></div></div>
+    <div class="card">
+      <div class="card-top">
+        <h3>快樂返航</h3>
+        <span class="stay">飛台灣</span>
+      </div>
+      <div class="route">
+        <span class="stop">廣島市區</span><span class="arrow">→</span>
+        <span class="via">機場巴士</span><span class="arrow">→</span>
+        <span class="stop">廣島機場</span><span class="arrow">→</span>
+        <span class="stop">台灣</span>
+      </div>
+      <div class="day-body">
+        <div class="day-text">
+          <p>早上悠閒吃完早餐、收拾行李，搭上機場巴士直奔廣島機場。</p>
+          <p>帶著滿滿的機車跳島照片與水軍快艇回憶，完美返台！</p>
+        </div>
+        <div class="visual illus">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#f2ead9" stroke-width="2.2"><path d="M8 34l48-14-6 16 6 16-48-14 12-4-6-8z"/></svg>
+          <div class="cap2">Sayonara, Setouchi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <h3 class="serif">祝旅途順風，姑姑生日快樂</h3>
+  <p>行程表僅供規劃參考，實際船班、纜車、快艇與 PCX 機車租借請於出發前確認最新時刻與預約狀況（尤其 etSETOra 及水軍快艇需提早預約）。</p>
+</div>
+
+</body>
+</html>
